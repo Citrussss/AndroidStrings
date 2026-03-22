@@ -1,0 +1,68 @@
+<idea-plugin>
+    <id>com.shaobingsure.androidstrings</id>
+    <name>Android Strings Tools</name>
+    <vendor email="support@example.com">shaobingsure</vendor>
+
+    <description><![CDATA[
+      Tools for Android string resources:
+      <ul>
+        <li>Sort strings XML resources by name</li>
+        <li>Import and export string resources as CSV</li>
+      </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.android</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="Android Strings Tools" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="AndroidStrings.ToolsGroup" text="Android Strings" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+
+            <action
+                    id="AndroidStrings.SortStringsXmlAction"
+                    class="com.shaobingsure.androidstrings.actions.SortStringsXmlAction"
+                    text="Sort Android Strings XML"
+                    description="Sort Android strings resources by name"/>
+
+            <action
+                    id="AndroidStrings.ExportStringsCsvAction"
+                    class="com.shaobingsure.androidstrings.actions.ExportStringsCsvAction"
+                    text="Export Android Strings CSV"
+                    description="Export Android string resources to CSV"/>
+
+            <action
+                    id="AndroidStrings.ImportStringsCsvAction"
+                    class="com.shaobingsure.androidstrings.actions.ImportStringsCsvAction"
+                    text="Import Android Strings CSV"
+                    description="Import Android string resources from CSV"/>
+        </group>
+
+        <group id="AndroidStrings.ProjectViewGroup" text="Android Strings" popup="true">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+
+            <action
+                    id="AndroidStrings.ProjectViewSortStringsXmlAction"
+                    class="com.shaobingsure.androidstrings.actions.SortStringsXmlAction"
+                    text="Sort Android Strings XML"
+                    description="Sort Android strings resources by name"/>
+
+            <separator/>
+
+            <action
+                    id="AndroidStrings.ExportTranslationsCsvAction"
+                    class="com.shaobingsure.androidstrings.actions.ExportTranslationsCsvAction"
+                    text="Export Android Translations CSV"
+                    description="Export all locale translations for the current strings file to CSV"/>
+
+            <action
+                    id="AndroidStrings.ImportTranslationsCsvAction"
+                    class="com.shaobingsure.androidstrings.actions.ImportTranslationsCsvAction"
+                    text="Import Android Translations CSV"
+                    description="Import locale translations from CSV into values folders"/>
+        </group>
+    </actions>
+</idea-plugin>
