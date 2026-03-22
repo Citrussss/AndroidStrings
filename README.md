@@ -2,6 +2,13 @@
 
 Android Studio plugin for `strings.xml` maintenance.
 
+## Highlights
+
+- Sort `strings.xml` content from the file context menu
+- Import and export single-file string resources as CSV
+- Import and export multilingual translations from `res/values*` folders
+- Build installable plugin ZIPs locally or with GitHub Actions
+
 ## Features
 
 - Sort Android string resources in XML by resource type and `name`
@@ -45,3 +52,21 @@ plurals,days,other,,%d 天,%d days,
 ./gradlew test
 ./gradlew runIde
 ```
+
+## Build Artifact
+
+To build an installable plugin ZIP locally:
+
+```bash
+./gradlew buildPlugin
+```
+
+The generated ZIP will be placed in `build/distributions/`.
+
+## CI
+
+GitHub Actions automatically:
+
+- runs tests
+- builds the plugin ZIP
+- uploads the ZIP as a workflow artifact
